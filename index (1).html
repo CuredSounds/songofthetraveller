@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Song of the Traveller</title>
+<meta name="description" content="A lone engineer crosses the dark to find a place where humanity can grow old. The album releases as the story is built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #0b0c0e;
+    --void-2: #131519;
+    --void-3: #1b1e23;
+    --paper: #e9e2d3;
+    --paper-dim: #97927f;
+    --amber: #f2a93c;
+    --amber-dim: #8a6a2f;
+    --amber-glow: rgba(242,169,60,0.35);
+    --teal: #5fa89c;
+    --rule: rgba(233,226,211,0.12);
+    --rule-strong: rgba(233,226,211,0.22);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* film grain / static texture, subtle */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{ color:var(--amber); }
+  ::selection{ background:var(--amber); color:var(--void); }
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    position:relative;
+    padding:100px 0 40px;
+    overflow:hidden;
+  }
+
+  .hero-media{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+  .hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 22%;
+    display:block;
+    filter:saturate(0.92) contrast(1.02);
+  }
+  .hero-media .scrim-top{
+    position:absolute; top:0; left:0; right:0; height:58%;
+    background:linear-gradient(to bottom, rgba(11,12,14,0.94) 0%, rgba(11,12,14,0.6) 45%, rgba(11,12,14,0) 100%);
+  }
+  .hero-media .scrim-bottom{
+    position:absolute; bottom:0; left:0; right:0; height:42%;
+    background:linear-gradient(to top, rgba(11,12,14,0.92) 0%, rgba(11,12,14,0.4) 55%, rgba(11,12,14,0) 100%);
+  }
+  .hero-media .tint{
+    position:absolute; inset:0;
+    background:rgba(11,12,14,0.15);
+  }
+
+  .hero > .wrap{
+    position:relative;
+    z-index:2;
+    width:100%;
+  }
+
+  .hero-bottom{
+    position:relative;
+    z-index:2;
+    margin-top:auto;
+    padding-top:40px;
+  }
+
+  .world-caption{
+    max-width:420px;
+    margin-bottom:22px;
+  }
+  .world-caption .label{
+    margin-bottom:10px;
+    color:var(--amber);
+  }
+  .world-caption p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    line-height:1.7;
+    color:var(--paper);
+    margin:0;
+  }
+
+  /* On wide screens the Traveller sits left-of-center in the photo, so
+     push the top transmission text into the open sky/ice-plain on the
+     right rather than letting it collide with him. Bottom caption stays
+     put — it already sits over his rock/lava, which is intentional. */
+  @media (min-width:900px){
+    .hero > .hero-top{
+      margin-left:auto;
+      margin-right:min(6vw, 72px);
+      max-width:600px;
+    }
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:28px;
+    text-shadow:0 1px 8px rgba(0,0,0,0.7);
+  }
+
+  .bars{ display:flex; align-items:flex-end; gap:2px; height:12px; }
+  .bars span{
+    width:3px; background:var(--teal); display:block;
+    animation:bar 1.2s ease-in-out infinite;
+  }
+  .bars span:nth-child(1){ height:40%; animation-delay:0s; }
+  .bars span:nth-child(2){ height:100%; animation-delay:0.15s; }
+  .bars span:nth-child(3){ height:60%; animation-delay:0.3s; }
+  .bars span:nth-child(4){ height:85%; animation-delay:0.45s; }
+  @keyframes bar{
+    0%,100%{ transform:scaleY(0.4); opacity:0.5; }
+    50%{ transform:scaleY(1); opacity:1; }
+  }
+
+  h1.wordmark{
+    font-family:'Special Elite', monospace;
+    font-weight:400;
+    font-size:clamp(34px, 6.2vw, 58px);
+    line-height:1.05;
+    letter-spacing:0.01em;
+    margin:0 0 22px;
+    color:var(--paper);
+    text-shadow:0 0 26px var(--amber-glow);
+    opacity:0;
+    animation:flicker-in 1.8s ease-out 0.2s forwards;
+  }
+
+  @keyframes flicker-in{
+    0%{ opacity:0; }
+    8%{ opacity:0.6; }
+    12%{ opacity:0.1; }
+    20%{ opacity:0.8; }
+    26%{ opacity:0.3; }
+    35%{ opacity:1; }
+    100%{ opacity:1; }
+  }
+
+  .tagline{
+    font-size:clamp(16px, 2.4vw, 19px);
+    line-height:1.65;
+    color:var(--paper);
+    max-width:52ch;
+    margin:0 0 46px;
+    opacity:0;
+    text-shadow:0 2px 14px rgba(0,0,0,0.7);
+    animation:fade-up 0.9s ease-out 1.1s forwards;
+  }
+
+  @keyframes fade-up{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .signal-strip{
+    width:100%;
+    max-width:520px;
+    height:64px;
+    opacity:0;
+    animation:fade-up 0.9s ease-out 1.4s forwards;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px;
+    left:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    opacity:0;
+    text-shadow:0 1px 8px rgba(0,0,0,0.7);
+    animation:fade-up 0.9s ease-out 2s forwards;
+  }
+
+  /* ---------- TRANSMISSION LOG ---------- */
+  .log{
+    background:var(--void-2);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:96px 0;
+  }
+
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:22px;
+    display:block;
+  }
+
+  .transcript{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    line-height:1.9;
+    color:var(--paper);
+    border-left:2px solid var(--rule-strong);
+    padding-left:22px;
+  }
+
+  .transcript p{ margin:0 0 1.4em; }
+  .transcript p:last-child{ margin-bottom:0; }
+  .transcript .signoff{ color:var(--amber-dim); }
+
+  .log-source{
+    margin-top:28px;
+    font-size:13px;
+    color:var(--paper-dim);
+    font-style:italic;
+  }
+
+  /* ---------- SIGNAL CAPTURE ---------- */
+  .capture{
+    padding:100px 0 120px;
+  }
+
+  .capture h2{
+    font-family:'Special Elite', monospace;
+    font-weight:400;
+    font-size:clamp(24px, 4vw, 32px);
+    margin:0 0 16px;
+    color:var(--paper);
+  }
+
+  .capture p{
+    color:var(--paper-dim);
+    font-size:16px;
+    line-height:1.7;
+    max-width:46ch;
+    margin:0 0 40px;
+  }
+
+  .tuner{
+    display:flex;
+    gap:0;
+    max-width:460px;
+    border:1px solid var(--rule-strong);
+    background:var(--void-3);
+    border-radius:3px;
+    overflow:hidden;
+  }
+
+  .tuner input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    padding:16px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--paper);
+  }
+  .tuner input::placeholder{ color:var(--paper-dim); }
+  .tuner input:focus{ outline:none; background:rgba(242,169,60,0.06); }
+
+  .tuner button{
+    background:var(--amber);
+    color:var(--void);
+    border:none;
+    padding:0 26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background 0.15s ease;
+    white-space:nowrap;
+  }
+  .tuner button:hover{ background:#ffbf5c; }
+
+  .fineprint{
+    margin-top:16px;
+    font-size:12px;
+    color:var(--paper-dim);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .confirm{
+    display:none;
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--teal);
+    align-items:center;
+    gap:10px;
+  }
+  .confirm.show{ display:flex; }
+  .confirm .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--teal);
+    animation:bar 1.2s ease-in-out infinite;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:48px 0 64px;
+    text-align:center;
+  }
+
+  footer .signoff{
+    font-family:'Special Elite', monospace;
+    font-size:16px;
+    color:var(--paper);
+    margin:0 0 6px;
+  }
+  footer .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--amber-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+    h1.wordmark, .tagline, .signal-strip, .scroll-cue{ opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<section class="hero">
+  <div class="hero-media">
+    <img src="dead-moon.jpg" alt="The Traveller, in a patched survival suit, plays guitar on a dark rock outcropping among ice spires. A seam of molten rock spreads from beneath him where the sound meets the ground, lit by a single worklight clipped to a handmade device beside him.">
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div class="tint"></div>
+  </div>
+
+  <div class="wrap hero-top">
+    <div class="eyebrow">
+      <span class="bars"><span></span><span></span><span></span><span></span></span>
+      Incoming transmission
+    </div>
+
+    <h1 class="wordmark">Song of the Traveller</h1>
+
+    <p class="tagline">
+      A lone engineer crosses the dark to find a place where humanity can grow old —
+      and the only way home is to build the machine that carries his voice,
+      one dead world at a time.
+    </p>
+
+    <canvas class="signal-strip" id="signalCanvas"></canvas>
+  </div>
+
+  <div class="hero-bottom wrap">
+    <div class="world-caption">
+      <span class="label">World I — The Dead Moon</span>
+      <p>Power from nothing. He plays until the rock remembers how to be warm.</p>
+    </div>
+    <div class="scroll-cue" style="position:static; padding:0;">Signal below ↓</div>
+  </div>
+</section>
+
+<section class="log">
+  <div class="wrap">
+    <span class="label">First transmission</span>
+    <div class="transcript">
+      <p>This is the Traveller.</p>
+      <p>I built it out of mud and current and a little bit of hope, so — no promises on the fidelity. It's alive, this thing. It's got bacteria in it doing the work no wire could do out here.</p>
+      <p>Every time I get one working, I'm going to build this radio back up and call you and sing you what it cost me — because I can never say it straight to your face, but I can say it to a microphone at the end of the world.</p>
+      <p class="signoff">…still moving, still yours.<br>Traveller out.</p>
+    </div>
+    <p class="log-source">— from the cold open, track one</p>
+  </div>
+</section>
+
+<section class="capture">
+  <div class="wrap">
+    <h2>Stay on frequency</h2>
+    <p>
+      The album releases as the story gets built — one call home at a time.
+      Leave your frequency and we'll transmit when there's something to hear.
+    </p>
+
+    <form class="tuner" id="signalForm">
+      <input type="email" name="email" placeholder="your@frequency.com" required aria-label="Email address">
+      <button type="submit">Lock on</button>
+    </form>
+
+    <div class="confirm" id="confirmMsg">
+      <span class="dot"></span> Signal received. We'll call when it's time.
+    </div>
+
+    <p class="fineprint">No noise. Just transmissions, when there's a reason to send one.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="signoff">…still moving, still yours.</p>
+  <p class="sub">Traveller out</p>
+</footer>
+
+<script>
+  // Signal waveform: resolves from static into a clean sine, then breathes gently.
+  const canvas = document.getElementById('signalCanvas');
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * devicePixelRatio;
+    canvas.height = rect.height * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let start = null;
+  const settleDuration = 2600; // ms, static -> clean signal
+
+  function draw(ts){
+    if (start === null) start = ts;
+    const elapsed = ts - start;
+    const progress = reduceMotion ? 1 : Math.min(elapsed / settleDuration, 1);
+    const noiseAmount = 1 - progress; // 1 = full static, 0 = clean
+
+    const w = canvas.getBoundingClientRect().width;
+    const h = canvas.getBoundingClientRect().height;
+    ctx.clearRect(0, 0, w, h);
+
+    const midY = h / 2;
+    const amp = h * 0.32;
+    const breathe = reduceMotion ? 0 : Math.sin(ts / 900) * 0.08 + 1;
+
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 2){
+      const t = x / w;
+      const cleanY = Math.sin(t * Math.PI * 5 + ts / 700) * amp * breathe;
+      const noise = (Math.random() - 0.5) * amp * 2.2 * noiseAmount;
+      const y = midY + cleanY * (1 - noiseAmount * 0.7) + noise;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    const alpha = 0.55 + progress * 0.35;
+    ctx.strokeStyle = `rgba(242,169,60,${alpha})`;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // Signal capture form.
+  // NOTE for deployment: this currently only shows a local confirmation state.
+  // Wire the <form> action (or this submit handler) up to a real list
+  // service — Buttondown, ConvertKit, Mailchimp, or a simple serverless
+  // function — before relying on it to actually collect addresses.
+  const form = document.getElementById('signalForm');
+  const confirmMsg = document.getElementById('confirmMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    confirmMsg.classList.add('show');
+    form.querySelector('input').disabled = true;
+    form.querySelector('button').disabled = true;
+    form.querySelector('button').textContent = 'Locked';
+  });
+</script>
+
+</body>
+</html>
