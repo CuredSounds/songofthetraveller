@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "super-poetry-817f",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-08",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "BEEHIIV_PUBLICATION_ID": "pub_653e049c-4479-40f8-9084-1c0a24b45efe"
+  }
+}
